@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block title %}Matchs — Sport Wallonia{% endblock %}
+
+{% block extra_style %}
+<style>
+    .toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Sport filter tabs */
+    .filter-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+    }
+
+    .filter-tab {
+        text-decoration: none;
+        font-family: 'Barlow Condensed', sans-serif;
+        font-weight: 700;
+        font-size: 0.85rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 0.4rem 0.9rem;
+        border-radius: 4px;
+        background: var(--gray);
+        color: var(--muted);
+        border: 1px solid var(--gray2);
+        transition: all 0.15s;
+    }
+
+    .filter-tab:hover { color: var(--white); border-color: #555; }
+
+    .filter-tab.active {
+        background: var(--red);
+        color: var(--white);
+        border-color: var(--red);
+    }
+
+    /* Match table */
+    .match-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .match-table th {
+        text-align: left;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        padding: 0.6rem 1rem;
+        border-bottom: 1px solid var(--gray2);
+    }
+
+    .match-table td {
+        padding: 1rem 1rem;
+        border-bottom: 1px solid var(--gray2);
+        font-size: 0.95rem;
+        vertical-align: middle;
+    }
+
+    .match-table tr:last-child td { border-bottom: none; }
+
+    .match-table tr:hover td { background: var(--gray2); }
+
+    .match-vs {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    .match-vs-sep {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-weight: 900;
+        font-size: 0.9rem;
+        color: var(--red);
+    }
+
+    .score {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: var(--yellow);
+        letter-spacing: 0.05em;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: var(--muted);
+    }
+
+    .empty-state .icon { font-size: 3rem; margin-bottom: 1rem; }
+    .empty-state p { margin-bottom: 1.5rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>{% if selected_sport %}{{ icons[selected_sport] }} {{ selected_sport }}{% else %}Tous les Matchs{% endif %}</h1>
+    <p>{{ matches|length }} match{{ 'es' if matches|length != 1 }} enregistré{{ 's' if matches|length != 1 }}</p>
+</div>
+
+<div class="toolbar">
+    <div class="filter-tabs">
+        <a class="filter-tab {{ 'active' if not selected_sport }}"
+           href="{{ url_for('main.matches') }}">Tous</a>
+        {% for sport in sports %}
+        <a class="filter-tab {{ 'active' if selected_sport == sport }}"
+           href="{{ url_for('main.matches', sport=sport) }}">
+            {{ icons[sport] }} {{ sport }}
+        </a>
+        {% endfor %}
+    </div>
+    <a class="btn" href="{{ url_for('main.add_match', sport=selected_sport) }}">+ Ajouter un match</a>
+</div>
+
+{% if matches %}
+<div class="card" style="padding: 0; overflow: hidden;">
+    <table class="match-table">
+        <thead>
+            <tr>
+                <th>Sport</th>
+                <th>Joueurs / Équipes</th>
+                <th>Score</th>
+                <th>Ville</th>
+                <th>Date</th>
+                {% if session.get('admin_logged_in') %}<th></th>{% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for m in matches %}
+            <tr>
+                <td>
+                    <span class="badge">{{ icons[m['sport']] }} {{ m['sport'] }}</span>
+                </td>
+                <td>
+                    <div class="match-vs">
+                        <span>{{ m['player1'] }}</span>
+                        <span class="match-vs-sep">VS</span>
+                        <span>{{ m['player2'] }}</span>
+                    </div>
+                </td>
+                <td>
+                    {% if m['score'] %}
+                    <span class="score">{{ m['score'] }}</span>
+                    {% else %}
+                    <span style="color: var(--muted); font-size: 0.85rem;">—</span>
+                    {% endif %}
+                </td>
+                <td style="color: var(--muted); font-size: 0.9rem;">
+                    {% if m['city'] %}📍 {{ m['city'] }}{% else %}—{% endif %}
+                </td>
+                <td style="color: var(--muted); font-size: 0.9rem;">{{ m['date'] }}</td>
+                {% if session.get('admin_logged_in') %}
+                <td>
+                    <form method="POST" action="{{ url_for('main.delete_match', match_id=m['id']) }}"
+                          onsubmit="return confirm('Supprimer ce match ?')">
+                        <button type="submit" style="background:none;border:none;color:#e63329;cursor:pointer;font-size:0.8rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;">
+                            ✕ Supprimer
+                        </button>
+                    </form>
+                </td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% else %}
+<div class="empty-state">
+    <div class="icon">🏆</div>
+    <p>Aucun match enregistré{% if selected_sport %} pour {{ selected_sport }}{% endif %}.</p>
+    <a class="btn" href="{{ url_for('main.add_match', sport=selected_sport) }}">Ajouter le premier match</a>
+</div>
+{% endif %}
+
+{% endblock %}

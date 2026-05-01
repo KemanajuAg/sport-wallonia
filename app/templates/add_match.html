@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Ajouter un match — Sport Wallonia{% endblock %}
+
+{% block extra_style %}
+<style>
+    .form-card {
+        max-width: 560px;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .form-divider {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin: 0.5rem 0;
+        color: var(--red);
+        font-family: 'Barlow Condensed', sans-serif;
+        font-weight: 900;
+        font-size: 1.1rem;
+        letter-spacing: 0.1em;
+    }
+
+    .form-divider::before,
+    .form-divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: var(--gray2);
+    }
+
+    .form-actions {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-top: 1.75rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Ajouter un Match</h1>
+    <p>Enregistrez le résultat d'un match local</p>
+</div>
+
+<div class="card form-card">
+    <form method="POST" action="{{ url_for('main.add_match') }}">
+
+        <!-- Sport -->
+        <div class="form-group">
+            <label for="sport">Sport</label>
+            <select id="sport" name="sport" required>
+                {% for sport in sports %}
+                <option value="{{ sport }}"
+                    {{ 'selected' if preselected == sport }}>
+                    {{ sport }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- VS -->
+        <div class="form-divider">VS</div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="player1">Joueur / Équipe 1</label>
+                <input type="text" id="player1" name="player1"
+                       placeholder="Ex: Martin Dupont" required>
+            </div>
+            <div class="form-group">
+                <label for="player2">Joueur / Équipe 2</label>
+                <input type="text" id="player2" name="player2"
+                       placeholder="Ex: Luc Bernard" required>
+            </div>
+        </div>
+
+        <!-- Score & Date -->
+        <div class="form-row">
+            <div class="form-group">
+                <label for="score">Score</label>
+                <input type="text" id="score" name="score"
+                       placeholder="Ex: 6-3, 7-5">
+            </div>
+            <div class="form-group">
+                <label for="date">Date</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+        </div>
+
+        <!-- City -->
+        <div class="form-group">
+            <label for="city">Ville</label>
+            <input type="text" id="city" name="city"
+                   placeholder="Ex: Soignies, Bruxelles, Gand" required>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn">Enregistrer</button>
+            <a href="{{ url_for('main.matches') }}" class="btn btn-outline">Annuler</a>
+        </div>
+
+    </form>
+</div>
+
+<script>
+    // Default date to today
+    document.getElementById('date').valueAsDate = new Date();
+</script>
+
+{% endblock %}

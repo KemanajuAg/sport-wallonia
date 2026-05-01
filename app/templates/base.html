@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Sport Wallonia{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black:   #0a0a0a;
+            --white:   #f5f5f0;
+            --red:     #e63329;
+            --yellow:  #f5c800;
+            --gray:    #1c1c1c;
+            --gray2:   #2e2e2e;
+            --muted:   #888;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Barlow', sans-serif;
+            min-height: 100vh;
+        }
+
+        /* ── NAV ── */
+        nav {
+            background: var(--gray);
+            border-bottom: 3px solid var(--red);
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .nav-brand {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 900;
+            font-size: 1.6rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .nav-brand span { color: var(--red); }
+
+        .nav-links { display: flex; gap: 0.25rem; }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: color 0.2s, background 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--white);
+            background: var(--gray2);
+        }
+
+        /* ── MAIN ── */
+        main { max-width: 1100px; margin: 0 auto; padding: 2.5rem 2rem; }
+
+        /* ── PAGE HEADER ── */
+        .page-header {
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--red);
+            padding-left: 1rem;
+        }
+
+        .page-header h1 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 900;
+            font-size: 2.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            line-height: 1;
+        }
+
+        .page-header p {
+            color: var(--muted);
+            margin-top: 0.4rem;
+            font-size: 0.95rem;
+        }
+
+        /* ── BUTTON ── */
+        .btn {
+            display: inline-block;
+            background: var(--red);
+            color: var(--white);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.65rem 1.6rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn:hover { background: #c4231a; transform: translateY(-1px); }
+        .btn:active { transform: translateY(0); }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--gray2);
+            color: var(--muted);
+        }
+
+        .btn-outline:hover {
+            background: var(--gray2);
+            color: var(--white);
+        }
+
+        /* ── FORM ── */
+        .form-group { margin-bottom: 1.25rem; }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 0.4rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            background: var(--gray);
+            border: 1px solid var(--gray2);
+            color: var(--white);
+            padding: 0.7rem 1rem;
+            border-radius: 4px;
+            font-family: 'Barlow', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+            -webkit-appearance: none;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--red);
+        }
+
+        select option { background: var(--gray); }
+
+        /* ── CARD ── */
+        .card {
+            background: var(--gray);
+            border-radius: 6px;
+            border: 1px solid var(--gray2);
+            padding: 1.5rem;
+        }
+
+        /* ── BADGE ── */
+        .badge {
+            display: inline-block;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.2rem 0.6rem;
+            border-radius: 3px;
+            background: var(--gray2);
+            color: var(--muted);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.8rem;
+            padding: 2rem;
+            border-top: 1px solid var(--gray2);
+            margin-top: 4rem;
+        }
+        /* ── LEGAL PAGES ── */
+        .legal-body { max-width: 700px; }
+        .legal-section { margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--gray2); }
+        .legal-section:last-child { border-bottom: none; }
+        .legal-section h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); margin-bottom: 0.75rem; }
+        .legal-section p { color: #aaa; font-size: 0.95rem; line-height: 1.75; margin-bottom: 0.5rem; }
+        .legal-section ul { list-style: none; padding: 0; margin: 0.5rem 0; }
+        .legal-section ul li { color: #aaa; font-size: 0.95rem; padding: 0.3rem 0 0.3rem 1.2rem; position: relative; }
+        .legal-section ul li::before { content: '→'; position: absolute; left: 0; color: var(--red); }
+        .legal-section a { color: var(--red); }
+    </style>
+    {% block extra_style %}{% endblock %}
+</head>
+<body>
+
+<nav>
+    <a class="nav-brand" href="{{ url_for('main.index') }}">
+        Sport<span>·</span>Wallonia
+    </a>
+    <div class="nav-links">
+        <a href="{{ url_for('main.index') }}"
+           class="{{ 'active' if request.endpoint == 'main.index' }}">Accueil</a>
+        <a href="{{ url_for('main.matches') }}"
+           class="{{ 'active' if request.endpoint == 'main.matches' }}">Matchs</a>
+        <a href="{{ url_for('main.add_match') }}"
+           class="{{ 'active' if request.endpoint == 'main.add_match' }}">+ Ajouter</a>
+        {% if session.get('admin_logged_in') %}
+        <a href="{{ url_for('main.admin_logout') }}" style="color:#e63329;">⚙ Déconnexion</a>
+        {% else %}
+        <a href="{{ url_for('main.admin_login') }}" style="color:var(--muted); font-size:0.75rem;">Admin</a>
+        {% endif %}
+    </div>
+</nav>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    Sport Wallonia — Hainaut &amp; Soignies &nbsp;·&nbsp; MVP v1.0
+    &nbsp;·&nbsp; <a href="/privacy" style="color:var(--muted);text-decoration:none;">Confidentialité</a>
+    &nbsp;·&nbsp; <a href="/mentions-legales" style="color:var(--muted);text-decoration:none;">Mentions légales</a>
+</footer>
+
+</body>
+</html>
